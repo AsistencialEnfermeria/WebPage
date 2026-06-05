@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Asistencial | Enfermería y Bienestar a Domicilio en San Rafael</title>
+    <title>Asistencial - Enfermería y Bienestar a Domicilio</title>
     
-    <!-- Tailwind CSS para el diseño rápido y moderno -->
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS para los estilos modernos y responsivos -->
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- FontAwesome para los íconos médicos y de UI -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts: Inter para una lectura limpia y profesional -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Configuración personalizada de Tailwind -->
     <script>
@@ -23,15 +25,14 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        primary: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            500: '#3b82f6',
-                            700: '#1d4ed8',
-                            800: '#1e40af', // Azul oscuro similar a tu logo
-                            900: '#1e3a8a',
-                        },
-                        secondary: '#0ea5e9' // Azul claro/celeste para detalles
+                        medical: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e', // Azul muy oscuro, formal
+                        }
                     }
                 }
             }
@@ -39,471 +40,534 @@
     </script>
 
     <style>
-        /* Estilos adicionales suaves */
-        html { scroll-behavior: smooth; }
-        .glass-effect {
+        /* Estilos adicionales personalizados */
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Efecto de cristal (Glassmorphism) para el navbar */
+        .glass-nav {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
         }
+
+        /* Animación suave para el menú acordeón de FAQ */
+        .faq-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .faq-content.open {
+            max-height: 200px; /* Suficiente espacio para el texto */
+            opacity: 1;
+        }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-icon.rotate { transform: rotate(180deg); }
+
+        /* Sombra especial para tarjetas de servicio */
         .service-card {
             transition: all 0.3s ease;
         }
         .service-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(30, 64, 175, 0.1), 0 8px 10px -6px rgba(30, 64, 175, 0.1);
-            border-color: #dbeafe;
+            box-shadow: 0 10px 25px -5px rgba(12, 74, 110, 0.15);
         }
-        /* Botón flotante de WhatsApp */
-        .whatsapp-float {
-            position: fixed;
-            width: 60px;
-            height: 60px;
-            bottom: 40px;
-            right: 40px;
-            background-color: #25d366;
-            color: #FFF;
-            border-radius: 50px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 2px 2px 3px #999;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            transition: all 0.3s ease;
+
+        /* Animación de pulso para el botón flotante de WhatsApp */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
         }
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-            background-color: #20b858;
-        }
-        @media (max-width: 768px) {
-            .whatsapp-float {
-                width: 50px;
-                height: 50px;
-                bottom: 20px;
-                right: 20px;
-                font-size: 28px;
-            }
-        }
+        .float-wa:hover { animation: none; transform: scale(1.1); }
     </style>
 </head>
-<body class="font-sans text-gray-800 antialiased bg-gray-50">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-medical-500 selection:text-white">
 
-    <!-- Navegación -->
-    <header class="fixed w-full top-0 z-50 glass-effect border-b border-gray-100 shadow-sm">
+    <!-- Navbar -->
+    <header class="glass-nav fixed w-full top-0 z-50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo Nav -->
-                <div class="flex-shrink-0 flex items-center gap-3">
-                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center overflow-hidden shadow-sm border border-gray-100">
-                         <img src="logo.jpg" alt="Logo Asistencial" class="w-full h-full object-cover" id="mainLogo" onerror="this.style.display='none'; document.getElementById('logoIcon').style.display='block';">
-                         <i id="logoIcon" class="fa-solid fa-house-medical text-2xl text-primary-800 hidden"></i>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-bold text-2xl text-primary-900 tracking-tight">ASISTENCIAL</span>
-                        <span class="text-xs text-primary-600 font-medium tracking-widest uppercase">Enfermería a Domicilio</span>
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <img src="logo.jpg" alt="Logo Asistencial" class="h-14 w-auto rounded-md shadow-sm border border-slate-100 object-contain bg-white p-1">
+                    <div class="ml-3 hidden sm:block">
+                        <h1 class="text-xl font-bold text-medical-900 leading-tight">Asistencial</h1>
+                        <p class="text-xs text-medical-700 tracking-wider">ENFERMERÍA A DOMICILIO</p>
                     </div>
                 </div>
 
-                <!-- Menú Desktop -->
+                <!-- Desktop Menu -->
                 <nav class="hidden md:flex space-x-8">
-                    <a href="#inicio" class="text-gray-600 hover:text-primary-800 font-medium transition-colors">Inicio</a>
-                    <a href="#nosotros" class="text-gray-600 hover:text-primary-800 font-medium transition-colors">Quiénes Somos</a>
-                    <a href="#servicios" class="text-gray-600 hover:text-primary-800 font-medium transition-colors">Servicios</a>
-                    <a href="#contacto" class="text-gray-600 hover:text-primary-800 font-medium transition-colors">Contacto</a>
+                    <a href="#inicio" class="text-slate-600 hover:text-medical-700 font-medium transition-colors">Inicio</a>
+                    <a href="#nosotros" class="text-slate-600 hover:text-medical-700 font-medium transition-colors">Nosotros</a>
+                    <a href="#servicios" class="text-slate-600 hover:text-medical-700 font-medium transition-colors">Servicios</a>
+                    <a href="#contacto" class="text-slate-600 hover:text-medical-700 font-medium transition-colors">Contacto</a>
                 </nav>
 
-                <!-- Botón CTA Desktop -->
-                <div class="hidden md:flex items-center">
-                    <a href="#solicitar" class="bg-primary-800 hover:bg-primary-700 text-white px-6 py-2.5 rounded-full font-medium transition-colors shadow-md flex items-center gap-2">
-                        <i class="fa-regular fa-calendar-check"></i> Solicitar Servicio
+                <!-- CTA Button -->
+                <div class="hidden md:flex">
+                    <a href="#contacto" class="bg-medical-900 hover:bg-medical-800 text-white px-6 py-2.5 rounded-full font-medium transition-colors shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check"></i> Solicitar Cuidado
                     </a>
                 </div>
 
-                <!-- Menú Móvil Botón -->
+                <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-button" class="text-gray-600 hover:text-primary-800 focus:outline-none p-2">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-medical-900 focus:outline-none">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Menú Móvil Desplegable -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
-            <div class="px-4 pt-2 pb-6 space-y-1">
-                <a href="#inicio" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary-800 hover:bg-primary-50 rounded-md">Inicio</a>
-                <a href="#nosotros" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary-800 hover:bg-primary-50 rounded-md">Quiénes Somos</a>
-                <a href="#servicios" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary-800 hover:bg-primary-50 rounded-md">Servicios</a>
-                <a href="#contacto" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary-800 hover:bg-primary-50 rounded-md">Contacto</a>
-                <a href="#solicitar" class="block w-full text-center mt-4 bg-primary-800 text-white px-5 py-3 rounded-md font-medium">Solicitar Servicio</a>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-slate-100">
+            <div class="px-4 pt-2 pb-4 space-y-1 shadow-lg">
+                <a href="#inicio" class="block px-3 py-2 text-slate-700 font-medium hover:bg-medical-50 rounded-md">Inicio</a>
+                <a href="#nosotros" class="block px-3 py-2 text-slate-700 font-medium hover:bg-medical-50 rounded-md">Nosotros</a>
+                <a href="#servicios" class="block px-3 py-2 text-slate-700 font-medium hover:bg-medical-50 rounded-md">Servicios</a>
+                <a href="#contacto" class="block px-3 py-2 text-slate-700 font-medium hover:bg-medical-50 rounded-md">Contacto</a>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section id="inicio" class="pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-br from-primary-50 to-white overflow-hidden relative">
-        <!-- Decoración de fondo -->
-        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-primary-100 opacity-50 blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-secondary opacity-20 blur-3xl"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100 text-primary-800 font-medium text-sm">
-                        <span class="relative flex h-2 w-2">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-500 opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-600"></span>
-                        </span>
-                        Atención en San Rafael, Mendoza
-                    </div>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                        Excelencia hospitalaria en la <span class="text-primary-800">comodidad de su hogar</span>
-                    </h1>
-                    <p class="text-lg text-gray-600 md:pr-10 leading-relaxed">
-                        Brindamos soluciones de enfermería técnica y cuidados integrales. Eliminamos el estrés de los traslados garantizando una atención personalizada, ética y cálida.
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                        <a href="#solicitar" class="bg-primary-800 hover:bg-primary-900 text-white px-8 py-4 rounded-lg font-medium text-center transition-all shadow-lg hover:shadow-xl flex justify-center items-center gap-2">
-                            Solicitar Asistencia
-                        </a>
-                        <a href="#servicios" class="bg-white hover:bg-gray-50 text-primary-800 border border-primary-200 px-8 py-4 rounded-lg font-medium text-center transition-all shadow-sm flex justify-center items-center">
-                            Ver Servicios
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Logo Principal Destacado (Reemplazo de la imagen anterior) -->
-                <div class="relative rounded-3xl overflow-hidden shadow-2xl h-80 md:h-[500px] bg-white group flex items-center justify-center p-8 border-4 border-primary-50">
-                    <!-- Efecto de resplandor detrás del logo -->
-                    <div class="absolute inset-0 bg-primary-50 opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div>
-                    
-                    <img src="logo.jpg" alt="Logo Asistencial Enfermería a Domicilio" class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105 drop-shadow-xl relative z-10">
-                    
-                    <!-- Badge superpuesto flotante -->
-                    <div class="absolute bottom-6 mx-auto bg-white/95 backdrop-blur rounded-xl p-3 shadow-lg flex items-center gap-3 border border-gray-100 z-20 transition-transform duration-300 hover:-translate-y-1">
-                        <div class="bg-green-100 text-green-600 w-10 h-10 flex items-center justify-center rounded-full">
-                            <i class="fa-solid fa-user-nurse text-lg"></i>
-                        </div>
-                        <div class="pr-3">
-                            <p class="font-bold text-gray-900 text-sm">Profesionales Matriculados</p>
-                            <p class="text-xs text-gray-500">Atención segura y certificada</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-medical-900 text-white">
+        <!-- Abstract background pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="absolute w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
         </div>
-    </section>
-
-    <!-- Sección Nosotros -->
-    <section id="nosotros" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-sm font-bold tracking-wide text-primary-600 uppercase">Acerca de nosotros</h2>
-                <h3 class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-                    Vocación de servicio y rigor científico
-                </h3>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div class="bg-primary-50 rounded-2xl p-8 border border-primary-100 relative overflow-hidden">
-                    <i class="fa-solid fa-house-chimney-medical absolute -right-4 -bottom-4 text-8xl text-primary-100 opacity-50"></i>
-                    <h4 class="text-2xl font-bold text-primary-900 mb-4 relative z-10"><i class="fa-regular fa-circle-question mr-2"></i> ¿Qué es Asistencial?</h4>
-                    <p class="text-gray-700 leading-relaxed relative z-10">
-                        Asistencial es un servicio de enfermería diseñado para llevar la excelencia de la atención hospitalaria a la comodidad y seguridad de su hogar. Nos especializamos en brindar soluciones de enfermería técnica y cuidados integrales, eliminando el estrés de los traslados y garantizando una atención personalizada en todo San Rafael.
-                    </p>
-                </div>
-
-                <div class="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm relative overflow-hidden">
-                    <i class="fa-solid fa-hand-holding-heart absolute -right-4 -bottom-4 text-8xl text-gray-50 opacity-50"></i>
-                    <h4 class="text-2xl font-bold text-gray-900 mb-4 relative z-10"><i class="fa-solid fa-users mr-2 text-primary-600"></i> ¿Quiénes Somos?</h4>
-                    <p class="text-gray-700 leading-relaxed relative z-10">
-                        Somos un equipo de profesionales de la enfermería unidos por una vocación de servicio. Combinamos años de experiencia matriculada con una visión moderna del cuidado humano. Nuestro objetivo es ser el nexo entre la indicación médica y la recuperación del paciente, acompañando a las familias en cada paso con ética, seguridad y calidez.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sección Descuento Especial -->
-    <section class="py-12 bg-primary-800 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 2px, transparent 2px); background-size: 30px 30px;"></div>
         
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 border-4 border-yellow-400">
-                <div class="flex items-center gap-6">
-                    <div class="bg-yellow-100 text-yellow-600 p-4 rounded-full flex-shrink-0">
-                        <i class="fa-solid fa-tag text-3xl"></i>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 text-center md:text-left z-10">
+                <span class="inline-block py-1 px-3 rounded-full bg-medical-800 border border-medical-700 text-medical-100 text-sm font-semibold tracking-wide mb-6">
+                    <i class="fa-solid fa-location-dot mr-1"></i> San Rafael, Mendoza
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                    Excelencia hospitalaria en la <span class="text-medical-100">comodidad de su hogar</span>
+                </h1>
+                <p class="text-lg md:text-xl text-medical-100 mb-8 max-w-2xl mx-auto md:mx-0 font-light">
+                    Soluciones de enfermería técnica y cuidados integrales. Eliminamos el estrés de los traslados garantizando una atención personalizada, ética y segura.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                    <a href="#contacto" class="bg-white text-medical-900 px-8 py-3.5 rounded-full font-bold shadow-lg hover:bg-slate-50 transition-colors">
+                        Agendar Consulta
+                    </a>
+                    <a href="#servicios" class="border border-medical-500 hover:bg-medical-800 text-white px-8 py-3.5 rounded-full font-semibold transition-colors">
+                        Ver Servicios
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Image/Illustration (Using CSS shapes and an icon for professional look since we don't have a photo) -->
+            <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center z-10">
+                <div class="relative w-72 h-72 lg:w-96 lg:h-96 bg-medical-800 rounded-full flex items-center justify-center border-4 border-medical-700 shadow-2xl">
+                    <i class="fa-solid fa-house-medical text-8xl lg:text-9xl text-white opacity-90"></i>
+                    <!-- Decorative floating badges -->
+                    <div class="absolute -top-4 -right-4 bg-white text-medical-900 py-2 px-4 rounded-xl shadow-lg font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-star text-yellow-400"></i> Calidez Humana
                     </div>
-                    <div>
-                        <p class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-1">Beneficio Exclusivo</p>
-                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900">Asociados de Cochera Memorial</h3>
-                        <p class="text-gray-600 mt-2">Válido para todos nuestros servicios de enfermería a domicilio.</p>
+                    <div class="absolute -bottom-4 -left-4 bg-white text-medical-900 py-2 px-4 rounded-xl shadow-lg font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-user-nurse text-medical-500"></i> Profesionales Matriculados
                     </div>
                 </div>
-                <div class="text-center bg-primary-900 text-white px-8 py-4 rounded-xl shadow-inner min-w-[200px]">
-                    <span class="block text-5xl font-black text-yellow-400">20%</span>
-                    <span class="block text-lg font-medium mt-1">DE DESCUENTO</span>
+            </div>
+        </div>
+        
+        <!-- Curva inferior -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-12 md:h-20" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,123.63,200.27,112.51Z" fill="#f8fafc"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Banner de Descuento -->
+    <section class="py-8 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="bg-gradient-to-r from-medical-800 to-medical-600 rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row items-center">
+                <div class="p-6 md:w-2/3 text-white flex flex-col md:flex-row items-center md:items-start gap-4">
+                    <!-- Logo de Cochería Memorial -->
+                    <img src="Memorial.png" alt="Logo Cochería Memorial" class="h-16 md:h-20 w-auto rounded-lg bg-white/90 p-1 shadow-md">
+                    <div class="text-center md:text-left">
+                        <div class="uppercase tracking-widest text-xs font-bold mb-1 text-medical-100">Beneficio Exclusivo</div>
+                        <h3 class="text-2xl font-bold mb-2">20% de Descuento</h3>
+                        <p class="text-medical-50">Válido para todos nuestros servicios, exclusivo para asociados de <strong>Cochería Memorial</strong>.</p>
+                    </div>
+                </div>
+                <div class="bg-white/10 md:w-1/3 w-full h-full flex items-center justify-center p-6 backdrop-blur-sm border-l border-white/20">
+                    <a href="#contacto" class="bg-white text-medical-900 px-6 py-2 rounded-full font-bold shadow-md hover:bg-slate-100 transition-colors w-full text-center">
+                        Aprovechar Beneficio
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Sección Servicios -->
-    <section id="servicios" class="py-20 bg-gray-50">
+    <!-- ¿Quiénes Somos? -->
+    <section id="nosotros" class="py-16 md:py-24 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-sm font-bold tracking-wide text-primary-600 uppercase">Nuestros Servicios</h2>
-                <h3 class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-                    Cuidados profesionales integrales
-                </h3>
-                <p class="mt-4 max-w-2xl text-lg text-gray-500 mx-auto">
-                    Realizamos procedimientos técnicos con estricto apego a protocolos sanitarios.
-                </p>
+                <h2 class="text-3xl md:text-4xl font-bold text-medical-900 mb-4">¿Quiénes Somos?</h2>
+                <div class="w-20 h-1 bg-medical-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Tarjeta 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center service-card">
+                    <div class="w-16 h-16 bg-medical-50 text-medical-700 rounded-2xl flex items-center justify-center mx-auto mb-6 rotate-3">
+                        <i class="fa-solid fa-user-doctor text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Equipo Profesional</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Somos profesionales de la enfermería unidos por una profunda vocación de servicio y rigor científico. Años de experiencia matriculada nos avalan.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center service-card">
+                    <div class="w-16 h-16 bg-medical-50 text-medical-700 rounded-2xl flex items-center justify-center mx-auto mb-6 -rotate-3">
+                        <i class="fa-solid fa-heart-pulse text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Cuidado Humano</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Combinamos técnica y visión moderna. Acompañamos a las familias en cada paso, brindando un trato ético, seguro y, sobre todo, cálido.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center service-card">
+                    <div class="w-16 h-16 bg-medical-50 text-medical-700 rounded-2xl flex items-center justify-center mx-auto mb-6 rotate-3">
+                        <i class="fa-solid fa-bridge text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">El Nexo Vital</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Nuestro principal objetivo es ser el nexo perfecto entre la indicación médica precisa y la pronta recuperación del paciente en su entorno.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-16 md:py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-medical-900 mb-4">Nuestros Servicios</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Procedimientos técnicos y cuidados integrales llevados a cabo con los más altos estándares de bioseguridad.</p>
+                <div class="w-20 h-1 bg-medical-500 mx-auto rounded-full mt-6"></div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Servicio 1 -->
-                <div class="service-card bg-white rounded-xl p-6 border border-gray-100 shadow-sm flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center text-primary-600 mb-4 text-2xl">
-                        <i class="fa-solid fa-heart-pulse"></i>
+                <div class="flex items-start p-6 bg-slate-50 rounded-xl hover:bg-medical-50 transition-colors border border-slate-100">
+                    <div class="flex-shrink-0 bg-white p-3 rounded-lg shadow-sm text-medical-600 border border-slate-200">
+                        <i class="fa-solid fa-temperature-half text-xl w-6 text-center"></i>
                     </div>
-                    <h4 class="text-lg font-bold text-gray-900 mb-2">Control Signos Vitales y HGT</h4>
-                    <p class="text-sm text-gray-600">Monitoreo preciso de presión arterial, frecuencia cardíaca, temperatura y glucosa.</p>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-bold text-slate-800">Control Signos Vitales y HGT</h4>
+                        <p class="text-sm text-slate-500 mt-1">Monitoreo preciso de presión, temperatura, pulso y glucemia.</p>
+                    </div>
                 </div>
 
                 <!-- Servicio 2 -->
-                <div class="service-card bg-white rounded-xl p-6 border border-gray-100 shadow-sm flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center text-primary-600 mb-4 text-2xl">
-                        <i class="fa-solid fa-syringe"></i>
+                <div class="flex items-start p-6 bg-slate-50 rounded-xl hover:bg-medical-50 transition-colors border border-slate-100">
+                    <div class="flex-shrink-0 bg-white p-3 rounded-lg shadow-sm text-medical-600 border border-slate-200">
+                        <i class="fa-solid fa-syringe text-xl w-6 text-center"></i>
                     </div>
-                    <h4 class="text-lg font-bold text-gray-900 mb-2">Inyectables y Venoclisis</h4>
-                    <p class="text-sm text-gray-600">Administración de medicación intramuscular, endovenosa y colocación de sueros.</p>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-bold text-slate-800">Inyectables y Venoclisis</h4>
+                        <p class="text-sm text-slate-500 mt-1">Administración de medicación intramuscular, intravenosa y sueroterapia.</p>
+                    </div>
                 </div>
 
                 <!-- Servicio 3 -->
-                <div class="service-card bg-white rounded-xl p-6 border border-gray-100 shadow-sm flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center text-primary-600 mb-4 text-2xl">
-                        <i class="fa-solid fa-vial-circle-check"></i>
+                <div class="flex items-start p-6 bg-slate-50 rounded-xl hover:bg-medical-50 transition-colors border border-slate-100">
+                    <div class="flex-shrink-0 bg-white p-3 rounded-lg shadow-sm text-medical-600 border border-slate-200">
+                        <!-- Dibujo simple de Sondajes -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 text-medical-600 text-center mx-auto">
+                            <rect x="8" y="3" width="8" height="10" rx="2" />
+                            <path d="M12 13v8" />
+                            <path d="M9 3v-1" />
+                            <path d="M15 3v-1" />
+                            <circle cx="12" cy="21" r="1" />
+                            <path d="M10 7h4" />
+                        </svg>
                     </div>
-                    <h4 class="text-lg font-bold text-gray-900 mb-2">Sondajes</h4>
-                    <p class="text-sm text-gray-600">Colocación y cuidado de sondas vesicales y nasogástricas con técnica estéril.</p>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-bold text-slate-800">Sondajes</h4>
+                        <p class="text-sm text-slate-500 mt-1">Colocación y cuidado de sondas vesicales y nasogástricas.</p>
+                    </div>
                 </div>
 
                 <!-- Servicio 4 -->
-                <div class="service-card bg-white rounded-xl p-6 border border-gray-100 shadow-sm flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center text-primary-600 mb-4 text-2xl">
-                        <i class="fa-solid fa-band-aid"></i>
+                <div class="flex items-start p-6 bg-slate-50 rounded-xl hover:bg-medical-50 transition-colors border border-slate-100">
+                    <div class="flex-shrink-0 bg-white p-3 rounded-lg shadow-sm text-medical-600 border border-slate-200">
+                        <i class="fa-solid fa-band-aid text-xl w-6 text-center"></i>
                     </div>
-                    <h4 class="text-lg font-bold text-gray-900 mb-2">Curaciones Especializadas</h4>
-                    <p class="text-sm text-gray-600">Tratamiento de heridas quirúrgicas, úlceras y escaras para pronta recuperación.</p>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-bold text-slate-800">Curaciones Especializadas</h4>
+                        <p class="text-sm text-slate-500 mt-1">Tratamiento de heridas quirúrgicas, úlceras y escaras.</p>
+                    </div>
                 </div>
 
                 <!-- Servicio 5 -->
-                <div class="service-card bg-white rounded-xl p-6 border border-gray-100 shadow-sm flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center text-primary-600 mb-4 text-2xl">
-                        <i class="fa-solid fa-bed-pulse"></i>
+                <div class="flex items-start p-6 bg-slate-50 rounded-xl hover:bg-medical-50 transition-colors border border-slate-100">
+                    <div class="flex-shrink-0 bg-white p-3 rounded-lg shadow-sm text-medical-600 border border-slate-200">
+                        <i class="fa-solid fa-procedures text-xl w-6 text-center"></i>
                     </div>
-                    <h4 class="text-lg font-bold text-gray-900 mb-2">Enemas y Proc. Rectales</h4>
-                    <p class="text-sm text-gray-600">Aplicación de enemas evacuantes y procedimientos rectales indicados.</p>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-bold text-slate-800">Enemas y Proc. Rectales</h4>
+                        <p class="text-sm text-slate-500 mt-1">Asistencia profesional para alivio y preparación médica.</p>
+                    </div>
                 </div>
 
                 <!-- Servicio 6 -->
-                <div class="service-card bg-white rounded-xl p-6 border border-gray-100 shadow-sm flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center text-primary-600 mb-4 text-2xl">
-                        <i class="fa-solid fa-pump-medical"></i>
+                <div class="flex items-start p-6 bg-slate-50 rounded-xl hover:bg-medical-50 transition-colors border border-slate-100">
+                    <div class="flex-shrink-0 bg-white p-3 rounded-lg shadow-sm text-medical-600 border border-slate-200">
+                        <i class="fa-solid fa-briefcase-medical text-xl w-6 text-center"></i>
                     </div>
-                    <h4 class="text-lg font-bold text-gray-900 mb-2">Mantenimiento de Estomas</h4>
-                    <p class="text-sm text-gray-600">Higiene, recambio de bolsas y cuidado de la piel periestomal (colostomías, etc).</p>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-bold text-slate-800">Mantenimiento de Estomas</h4>
+                        <p class="text-sm text-slate-500 mt-1">Higiene, recambio y educación al paciente ostomizado.</p>
+                    </div>
                 </div>
 
-                <!-- Servicio 7 -->
-                <div class="service-card bg-white rounded-xl p-6 border border-gray-100 shadow-sm flex flex-col items-center text-center md:col-span-2 xl:col-span-2 bg-gradient-to-br from-white to-primary-50">
-                    <div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center text-primary-600 mb-4 text-2xl">
-                        <i class="fa-solid fa-hands-holding-child"></i>
+                <!-- Servicio 7 (Destacado) -->
+                <div class="flex items-start p-6 bg-medical-50 rounded-xl border border-medical-200 sm:col-span-2 lg:col-span-3">
+                    <div class="flex-shrink-0 bg-medical-600 p-3 rounded-lg shadow-sm text-white flex items-center justify-center">
+                        <!-- Dibujo simple de Higiene (Ducha/Bañera y cruz) -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-white">
+                            <path d="M3 15h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2z" />
+                            <path d="M5 15V8a3 3 0 0 1 3-3h2" />
+                            <path d="M10 2v3" />
+                            <path d="M10 5a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V2" />
+                            <path d="M18 9v4" />
+                            <path d="M16 11h4" />
+                        </svg>
                     </div>
-                    <h4 class="text-lg font-bold text-gray-900 mb-2">Higiene, Confort y Cuidados</h4>
-                    <p class="text-sm text-gray-600 max-w-md">Asistencia integral en el hogar u hospital. Baño en cama, cambios posturales, asistencia en alimentación y confort general del paciente encamado.</p>
+                    <div class="ml-4 flex-1">
+                        <h4 class="text-lg font-bold text-medical-900">Higiene, Confort y Cuidados (Hogar y Hospitalario)</h4>
+                        <p class="text-sm text-slate-600 mt-1">Asistencia integral para el bienestar general del paciente, baño en cama, cambios posturales, prevención de lesiones y acompañamiento continuo tanto en el domicilio como durante internaciones.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Formulario de Solicitud de Servicio -->
-    <section id="solicitar" class="py-20 bg-white border-t border-gray-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-primary-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+    <!-- Propuesta Nueva: FAQ (Preguntas Frecuentes) -->
+    <section class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-medical-900 mb-10">Preguntas Frecuentes</h2>
+            
+            <div class="space-y-4">
+                <!-- Pregunta 1 -->
+                <div class="border border-slate-200 rounded-xl bg-slate-50 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-slate-800">¿Cuáles son los horarios de atención?</span>
+                        <i class="fa-solid fa-chevron-down text-medical-500 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-white px-6">
+                        <p class="py-4 text-slate-600 border-t border-slate-100">Nuestra atención domiciliaria se realiza <strong>previa coordinación</strong>. Contáctanos para programar la visita según las necesidades del paciente y nuestra disponibilidad.</p>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="border border-slate-200 rounded-xl bg-slate-50 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-slate-800">¿En qué zonas prestan servicio?</span>
+                        <i class="fa-solid fa-chevron-down text-medical-500 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-white px-6">
+                        <p class="py-4 text-slate-600 border-t border-slate-100">Brindamos cobertura en <strong>San Rafael</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="border border-slate-200 rounded-xl bg-slate-50 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-slate-800">¿Cómo aplico el descuento de Cochería Memorial?</span>
+                        <i class="fa-solid fa-chevron-down text-medical-500 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-white px-6">
+                        <p class="py-4 text-slate-600 border-t border-slate-100">Es muy simple. Al momento de comunicarte con nosotros o al llenar el formulario, avísanos que eres socio y ten a mano tu comprobante o carnet. El 20% se aplicará automáticamente al costo total del servicio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto y Formulario Inteligente -->
+    <section id="contacto" class="py-16 md:py-24 bg-medical-900 text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
                 
-                <!-- Info lateral -->
-                <div class="bg-primary-800 text-white p-10 md:w-2/5 flex flex-col justify-between relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary-700 rounded-full -mr-16 -mt-16 opacity-50"></div>
-                    <div class="absolute bottom-0 left-0 w-24 h-24 bg-primary-900 rounded-full -ml-12 -mb-12 opacity-50"></div>
-                    
-                    <div class="relative z-10">
-                        <h3 class="text-2xl font-bold mb-2">Reserva una consulta</h3>
-                        <p class="text-primary-100 text-sm mb-8">Completa el formulario y nos contactaremos contigo a la brevedad vía WhatsApp.</p>
-                        
-                        <div class="space-y-6">
-                            <div class="flex items-start gap-4">
-                                <i class="fa-solid fa-location-dot mt-1 text-primary-300"></i>
-                                <div>
-                                    <p class="font-bold text-sm">Ubicación</p>
-                                    <p class="text-sm text-primary-100">San Rafael, Mendoza</p>
-                                </div>
+                <!-- Info de Contacto -->
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Estamos aquí para cuidar a los suyos</h2>
+                    <p class="text-medical-100 mb-8 font-light text-lg">
+                        Complete el formulario para solicitar un servicio o enviarnos su consulta. Le responderemos a la brevedad vía WhatsApp para coordinar los detalles.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa-brands fa-whatsapp text-2xl text-green-400"></i>
                             </div>
-                            <div class="flex items-start gap-4">
-                                <i class="fa-solid fa-phone mt-1 text-primary-300"></i>
-                                <div>
-                                    <p class="font-bold text-sm">Teléfono / WhatsApp</p>
-                                    <p class="text-sm text-primary-100">2604 84-0568</p>
-                                </div>
+                            <div>
+                                <p class="text-sm text-medical-200">WhatsApp / Teléfono</p>
+                                <p class="text-xl font-bold">2604 84-0568</p>
                             </div>
-                            <div class="flex items-start gap-4">
-                                <i class="fa-regular fa-clock mt-1 text-primary-300"></i>
-                                <div>
-                                    <p class="font-bold text-sm">Horario de Atención</p>
-                                    <p class="text-sm text-primary-100">Atención domiciliaria previa coordinación.</p>
-                                </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa-solid fa-location-dot text-2xl text-red-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-medical-200">Ubicación</p>
+                                <p class="text-lg font-bold">San Rafael, Mendoza</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa-regular fa-clock text-2xl text-medical-300"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-medical-200">Horario</p>
+                                <p class="text-lg font-bold">Previa coordinación</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Formulario -->
-                <div class="bg-white p-10 md:w-3/5">
-                    <form id="contactForm" onsubmit="enviarWhatsApp(event)" class="space-y-5">
+                <div class="bg-white rounded-2xl shadow-2xl p-8 text-slate-800">
+                    <h3 class="text-2xl font-bold text-medical-900 mb-6 border-b border-slate-100 pb-4">Reserva o Consulta</h3>
+                    
+                    <form id="contact-form" onsubmit="enviarWhatsApp(event)" class="space-y-5">
                         
+                        <!-- Nombre -->
                         <div>
-                            <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">Nombre completo *</label>
-                            <input type="text" id="nombre" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors" placeholder="Ej. Juan Pérez">
+                            <label for="nombre" class="block text-sm font-medium text-slate-700 mb-1">Nombre Completo *</label>
+                            <input type="text" id="nombre" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none transition-all" placeholder="Ej. Juan Pérez">
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="telefono" class="block text-sm font-medium text-gray-700 mb-1">Teléfono (Celular) *</label>
-                                <input type="tel" id="telefono" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors" placeholder="Ej. 2604123456">
-                            </div>
-                            <div>
-                                <label for="zona" class="block text-sm font-medium text-gray-700 mb-1">Zona/Barrio en San Rafael</label>
-                                <input type="text" id="zona" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors" placeholder="Ej. Centro">
-                            </div>
+                        <!-- Zona / Barrio -->
+                        <div>
+                            <label for="zona" class="block text-sm font-medium text-slate-700 mb-1">Zona/Barrio en San Rafael *</label>
+                            <input type="text" id="zona" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none transition-all" placeholder="Ej. Barrio Constitución, Centro, etc.">
                         </div>
 
+                        <!-- Selección Principal -->
                         <div>
-                            <label for="servicio" class="block text-sm font-medium text-gray-700 mb-1">¿Qué necesitas? *</label>
-                            <select id="servicio" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors bg-white">
-                                <option value="" disabled selected>Selecciona una opción...</option>
-                                <option value="Consulta General" class="font-bold text-primary-700">💬 Solo deseo hacer una Consulta</option>
-                                <option value="Múltiples Servicios" class="font-bold text-primary-700">➕ Múltiples Servicios</option>
-                                <option disabled>────────────────────</option>
+                            <label for="servicio-principal" class="block text-sm font-medium text-slate-700 mb-1">¿Qué necesita? *</label>
+                            <select id="servicio-principal" required onchange="manejarSeleccionServicio()" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none transition-all bg-white cursor-pointer">
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                <option value="Consulta General" class="font-bold text-medical-700">💬 Solo quiero hacer una consulta</option>
                                 <option value="Control Signos Vitales y HGT">Control Signos Vitales y HGT</option>
                                 <option value="Inyectables y Venoclisis">Inyectables y Venoclisis</option>
-                                <option value="Sondajes Vesicales/Nasogástricos">Sondajes Vesicales o Nasogástricos</option>
+                                <option value="Sondajes">Sondajes Vesicales/Nasogástricos</option>
                                 <option value="Curaciones Especializadas">Curaciones Especializadas</option>
-                                <option value="Enemas y Proc. Rectales">Enemas y Procedimientos Rectales</option>
+                                <option value="Enemas y Procedimientos Rectales">Enemas y Procedimientos Rectales</option>
                                 <option value="Mantenimiento de Estomas">Mantenimiento de Estomas</option>
                                 <option value="Higiene y Confort">Higiene, Confort y Cuidados</option>
+                                <option value="Múltiple Servicio" class="font-bold text-medical-700">➕ Múltiples Servicios (Elegir varios)</option>
                             </select>
                         </div>
 
-                        <div>
-                            <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-1">Detalles adicionales</label>
-                            <textarea id="mensaje" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors resize-none" placeholder="Breve descripción de la situación o indicación médica..."></textarea>
+                        <!-- Contenedor de Checkboxes (Oculto por defecto) -->
+                        <div id="contenedor-multiples" class="hidden bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <p class="text-sm font-semibold text-slate-700 mb-3">Seleccione los servicios que requiere:</p>
+                            <div class="space-y-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="servicio-chk" value="Control Signos Vitales" class="w-4 h-4 text-medical-600 rounded focus:ring-medical-500">
+                                    <span class="text-sm text-slate-600">Control Signos Vitales y HGT</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="servicio-chk" value="Inyectables/Venoclisis" class="w-4 h-4 text-medical-600 rounded focus:ring-medical-500">
+                                    <span class="text-sm text-slate-600">Inyectables y Venoclisis</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="servicio-chk" value="Sondajes" class="w-4 h-4 text-medical-600 rounded focus:ring-medical-500">
+                                    <span class="text-sm text-slate-600">Sondajes</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="servicio-chk" value="Curaciones" class="w-4 h-4 text-medical-600 rounded focus:ring-medical-500">
+                                    <span class="text-sm text-slate-600">Curaciones Especializadas</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="servicio-chk" value="Enemas/Proc. Rectales" class="w-4 h-4 text-medical-600 rounded focus:ring-medical-500">
+                                    <span class="text-sm text-slate-600">Enemas y Proc. Rectales</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="servicio-chk" value="Estomas" class="w-4 h-4 text-medical-600 rounded focus:ring-medical-500">
+                                    <span class="text-sm text-slate-600">Mantenimiento de Estomas</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="servicio-chk" value="Higiene y Cuidados" class="w-4 h-4 text-medical-600 rounded focus:ring-medical-500">
+                                    <span class="text-sm text-slate-600">Higiene, Confort y Cuidados</span>
+                                </label>
+                            </div>
                         </div>
 
-                        <button type="submit" class="w-full bg-primary-800 hover:bg-primary-900 text-white font-bold py-3 px-4 rounded-lg transition-colors flex justify-center items-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-xl"></i> Enviar solicitud por WhatsApp
+                        <!-- Detalles Adicionales -->
+                        <div>
+                            <label for="mensaje" class="block text-sm font-medium text-slate-700 mb-1">Detalle o Mensaje adicional (Opcional)</label>
+                            <textarea id="mensaje" rows="3" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none transition-all resize-none" placeholder="Indique zona, horarios de preferencia, etc."></textarea>
+                        </div>
+
+                        <!-- Botón Enviar -->
+                        <button type="submit" class="w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-3 px-4 rounded-lg shadow-md transition-colors flex justify-center items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> Enviar a WhatsApp
                         </button>
-                        <p class="text-xs text-center text-gray-500 mt-2"><i class="fa-solid fa-lock"></i> Tu información es confidencial.</p>
+                        <p class="text-xs text-center text-slate-500 mt-2">Será redirigido a WhatsApp para confirmar el envío.</p>
                     </form>
                 </div>
+
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer id="contacto" class="bg-gray-900 text-white pt-16 pb-8 border-t-4 border-primary-600">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-                
-                <!-- Columna 1: Marca -->
-                <div>
-                    <div class="flex items-center gap-2 mb-4">
-                        <i class="fa-solid fa-house-medical text-2xl text-primary-400"></i>
-                        <span class="font-bold text-2xl tracking-tight text-white">ASISTENCIAL</span>
-                    </div>
-                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
-                        Llevando la excelencia de la atención hospitalaria a la comodidad y seguridad de su hogar en San Rafael.
-                    </p>
-                    <div class="flex space-x-4">
-                        <!-- Enlaces sociales vacíos por ahora -->
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Columna 2: Enlaces Rápidos -->
-                <div>
-                    <h4 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2 inline-block">Enlaces Rápidos</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-primary-500"></i> Inicio</a></li>
-                        <li><a href="#nosotros" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-primary-500"></i> Quiénes Somos</a></li>
-                        <li><a href="#servicios" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-primary-500"></i> Nuestros Servicios</a></li>
-                        <li><a href="#solicitar" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-primary-500"></i> Solicitar Turno</a></li>
-                    </ul>
-                </div>
-
-                <!-- Columna 3: Contacto Directo -->
-                <div>
-                    <h4 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2 inline-block">Ponte en Contacto</h4>
-                    <ul class="space-y-4">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-brands fa-whatsapp text-green-400 mt-1 text-xl"></i>
-                            <div>
-                                <p class="text-sm text-gray-400">Teléfono / WhatsApp</p>
-                                <a href="https://wa.me/5492604840568" target="_blank" class="font-bold hover:text-primary-400 transition-colors">2604 84-0568</a>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-location-dot text-primary-400 mt-1 text-xl"></i>
-                            <div>
-                                <p class="text-sm text-gray-400">Área de cobertura</p>
-                                <p class="font-bold">San Rafael, Mendoza</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-center mb-4">
+                <img src="logo.jpg" alt="Logo" class="h-10 opacity-70 grayscale hover:grayscale-0 transition-all rounded">
             </div>
-            
-            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-                <p>&copy; 2026 Asistencial Enfermería a Domicilio. Todos los derechos reservados.</p>
-                <p class="mt-2 md:mt-0">Diseñado para la salud y el bienestar.</p>
-            </div>
+            <p class="mb-2">© 2026 Asistencial. Enfermería y Bienestar a Domicilio.</p>
+            <p class="text-sm">San Rafael, Mendoza. Tel: 2604 84-0568</p>
         </div>
     </footer>
 
-    <!-- Botón Flotante WhatsApp -->
-    <a href="https://wa.me/5492604840568?text=Hola,%20me%20gustar%C3%ADa%20hacer%20una%20consulta%20sobre%20los%20servicios%20de%20Asistencial." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <!-- Propuesta Nueva: Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/5492604840568?text=Hola%20Asistencial,%20necesito%20hacer%20una%20consulta%20rápida." 
+       target="_blank" 
+       class="float-wa fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex justify-center items-center text-3xl shadow-[0_4px_10px_rgba(0,0,0,0.3)] z-50 transition-all duration-300"
+       style="animation: pulse-ring 2s infinite;">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <!-- Scripts de interactividad -->
+    <!-- Scripts para interactividad -->
     <script>
-        // Lógica del Menú Móvil
-        const btn = document.getElementById('mobile-menu-button');
+        // Lógica del menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
 
         btn.addEventListener('click', () => {
             menu.classList.toggle('hidden');
         });
 
-        // Cerrar menú móvil al hacer clic en un enlace
+        // Cerrar menú móvil al hacer click en un enlace
         const mobileLinks = menu.querySelectorAll('a');
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
@@ -511,31 +575,82 @@
             });
         });
 
-        // Lógica del Formulario conectado a WhatsApp
-        function enviarWhatsApp(event) {
-            event.preventDefault(); // Evita que la página se recargue
+        // Lógica del Acordeón de FAQ
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            
+            // Toggle open class
+            content.classList.toggle('open');
+            icon.classList.toggle('rotate');
+        }
 
-            // Obtener los valores del formulario
-            const nombre = document.getElementById('nombre').value;
-            const telefono = document.getElementById('telefono').value;
-            const zona = document.getElementById('zona').value || 'No especificada';
-            const servicio = document.getElementById('servicio').value;
-            const mensaje = document.getElementById('mensaje').value || 'Sin detalles adicionales.';
+        // Lógica del Formulario: Mostrar/Ocultar Checkboxes
+        function manejarSeleccionServicio() {
+            const selector = document.getElementById('servicio-principal');
+            const contenedorMultiples = document.getElementById('contenedor-multiples');
+            
+            if (selector.value === 'Múltiple Servicio') {
+                contenedorMultiples.classList.remove('hidden');
+            } else {
+                contenedorMultiples.classList.add('hidden');
+                // Limpiar checkboxes si se ocultan
+                const checkboxes = document.querySelectorAll('input[name="servicio-chk"]');
+                checkboxes.forEach(chk => chk.checked = false);
+            }
+        }
 
-            // Número de Asistencial (con código de país para Argentina)
-            const numeroDestino = '5492604840568';
+        // Lógica del Formulario: Construir y Enviar WhatsApp
+        function enviarWhatsApp(e) {
+            e.preventDefault(); // Evita que la página se recargue
 
-            // Construir el mensaje formateado
-            let textoWhatsApp = `*NUEVA SOLICITUD WEB*%0A%0A`;
-            textoWhatsApp += `*Paciente/Familiar:* ${nombre}%0A`;
-            textoWhatsApp += `*Teléfono:* ${telefono}%0A`;
-            textoWhatsApp += `*Zona:* ${zona}%0A`;
-            textoWhatsApp += `*Servicio requerido:* ${servicio}%0A`;
-            textoWhatsApp += `*Detalles:* ${mensaje}%0A%0A`;
-            textoWhatsApp += `_Enviado desde el sitio web._`;
+            const nombre = document.getElementById('nombre').value.trim();
+            const zona = document.getElementById('zona').value.trim();
+            const servicioPrincipal = document.getElementById('servicio-principal').value;
+            const mensaje = document.getElementById('mensaje').value.trim();
+            
+            let detalleServicios = "";
 
-            // Crear el enlace a WhatsApp y abrirlo en una nueva pestaña
-            const url = `https://wa.me/${numeroDestino}?text=${textoWhatsApp}`;
+            // Lógica si elige "Múltiple Servicio"
+            if (servicioPrincipal === 'Múltiple Servicio') {
+                const checkboxes = document.querySelectorAll('input[name="servicio-chk"]:checked');
+                const serviciosSeleccionados = Array.from(checkboxes).map(chk => chk.value);
+                
+                if (serviciosSeleccionados.length === 0) {
+                    alert('Por favor, seleccione al menos un servicio de la lista o cambie la opción principal.');
+                    return;
+                }
+                
+                detalleServicios = "Múltiples Servicios:\n" + serviciosSeleccionados.map(s => "✅ " + s).join("\n");
+            } else {
+                detalleServicios = "✅ " + servicioPrincipal;
+            }
+
+            // Construir el mensaje de texto para WhatsApp
+            let textoWhatsApp = `Hola *Asistencial*, mi nombre es *${nombre}*.\n`;
+            textoWhatsApp += `Soy de la zona/barrio: *${zona}*.\n\n`;
+            
+            if(servicioPrincipal === 'Consulta General') {
+                textoWhatsApp += `Quisiera realizar una consulta general.\n`;
+            } else {
+                textoWhatsApp += `Me comunico para solicitar información o agendar lo siguiente:\n${detalleServicios}\n`;
+            }
+
+            if (mensaje !== "") {
+                textoWhatsApp += `\n*Detalles adicionales:*\n${mensaje}\n`;
+            }
+            
+            textoWhatsApp += `\nAguardando su respuesta. ¡Gracias!`;
+
+            // Codificar el texto para URL
+            const textoCodificado = encodeURIComponent(textoWhatsApp);
+            
+            // Número de teléfono (Código de país Argentina: 54, más el número)
+            // Se le agrega el 9 como corresponde a celulares en Argentina para APIs de WhatsApp
+            const numero = "5492604840568"; 
+            
+            // Crear el enlace y abrir en nueva pestaña
+            const url = `https://wa.me/${numero}?text=${textoCodificado}`;
             window.open(url, '_blank');
         }
     </script>
